@@ -92,7 +92,7 @@ class SchedulingTransformer:
 
                 # If stage can hold multiple instructions (capacity > 1), set in-order guards
                 # (Ref. "Flexible Generation" paper, eq.: 22)
-                if curStage.capacity > 1:
+                if curStage.capacity > 1 and not(curStage.name.endswith("OoO")): # TEMPORARY: ending Stages with "OoO" disables in-order guards
                     curStageNode.createStaticInEdge(curStage.name, 1)
                     
                 # Put back-pressure from this stage on previous node
